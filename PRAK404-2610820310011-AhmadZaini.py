@@ -1,56 +1,35 @@
-while True :
-    print(
-"""
-
-Pilih pilihan
-1. Penjumlahan
-2. Pengurangan
-3. Perkalian
-4. Pembagian
-5. Exit
-
-""")
-    pilihan = int(input("Masukkan Pilihan : "))
-
-    if pilihan == 5 :
-       print('Terima kasih sudah menggunakan kalkulator BANG JAYY')
-       break
-
-    if pilihan < 1 or pilihan > 5 :
-        print("Input anda salah, silahkan coba lagi")
+while True:
+    print("Pilih program")
+    print("1. Penjumlahan")
+    print("2. Pengurangan")
+    print("3. Perkalian")
+    print("4. Pembagian")
+    print("5. Exit") 
+pilihan = int(input("Masukkan Pilihan : "))
+    
+    if pilihan == 5:
+        print("Terimakasih, telah menggunakan kalkulator Ahmad Zaini")
+        break
+    
+    if pilihan < 1 or pilihan > 5:
+        print("Input anda salah, silahkan coba lagi\n")
         continue
-
-    nilai_pertama = int(input("Masukkan nilai pertama : "))
+        
+    nilai1 = float(input("Masukkan nilai pertama : "))
+    nilai2 = float(input("Masukkan nilai kedua : "))
     
-
-    while True :
-        nilai_kedua = int(input("Masukkan nilai pertama : "))
-        if pilihan == 3 and nilai_kedua == 0 :
-            print("TIdak bisa membagi angka dengan 0 silahkan input angka ulang\n")
-            continue
-        else :
-            break
-    
-    match pilihan :
-        case 1 :
-            hasil = nilai_pertama + nilai_kedua
-            operasi = "Penjumlahan"
-            
-        case 2 :
-            hasil = nilai_pertama - nilai_kedua
-            operasi = "Pengurangan"
-            
-        case 3 :
-            hasil = nilai_pertama * nilai_kedua
-            operasi = "Perkalian"
-            
-        case 4 :
-            hasil = nilai_pertama / nilai_kedua
-            operasi = "Pembagian"
-            
-        case _:
-            break
-
-
-    print(f"Hasil {operasi} antara {nilai_pertama:.2f} dan {nilai_kedua:.2f} adalah {hasil:.2f}\n")
-    continue
+    if pilihan == 1:
+        hasil = nilai1 + nilai2
+        print(f"Hasil penjumlahan antara {nilai1:.2f} dengan {nilai2:.2f} adalah {hasil:.2f}\n")
+    elif pilihan == 2:
+        hasil = nilai1 - nilai2
+        print(f"Hasil pengurangan antara {nilai1:.2f} dengan {nilai2:.2f} adalah {hasil:.2f}\n")
+    elif pilihan == 3:
+        hasil = nilai1 * nilai2
+        print(f"Hasil perkalian antara {nilai1:.2f} dengan {nilai2:.2f} adalah {hasil:.2f}\n")
+    elif pilihan == 4:
+        if nilai2 != 0:
+            hasil = nilai1 / nilai2
+            print(f"Hasil pembagian antara {nilai1:.2f} dengan {nilai2:.2f} adalah {hasil:.2f}\n")
+        else:
+            print("Error: Pembagian dengan nol tidak diperbolehkan\n")
